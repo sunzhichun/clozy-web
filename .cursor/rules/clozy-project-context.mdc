@@ -1,0 +1,32 @@
+---
+description: Clozy project context loaded for every chat
+alwaysApply: true
+---
+
+# Clozy Session Context
+
+When working in this repository, treat the following as default context:
+
+- Product: Clozy mobile-first PWA virtual wardrobe.
+- Core MVP modules: Fitting, Wardrobe, Calendar.
+- Backend: Supabase (anonymous auth, Postgres, Storage, RLS).
+- Key docs:
+  - `README.md`
+  - `docs/supabase.md`
+  - `../Clozy-PRD-MVP-v2.md`
+- Current implementation status:
+  - PWA scaffold exists.
+  - Supabase client/server helpers exist.
+  - Anonymous auth API route exists.
+  - DB migration exists.
+  - Main product flows are still to be built.
+
+At the start of each new chat in this project:
+
+1. Briefly restate current Clozy goal in one sentence.
+2. Ask which module to continue first if user intent is not explicit.
+3. Prefer practical implementation steps over abstract discussion.
+
+For Next.js changes, read related docs under:
+
+- `node_modules/next/dist/docs/`
