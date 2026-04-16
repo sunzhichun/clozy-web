@@ -30,7 +30,7 @@ export async function ensureStarterCloset(
   const starterItems: Record<string, unknown>[] = [
     {
       user_id: userId,
-      name: "粉毛衣",
+      name: "小粉",
       category: "Tops",
       sub_category: "",
       seasons: ["Spring", "Autumn", "Winter"],

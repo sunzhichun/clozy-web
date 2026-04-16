@@ -866,7 +866,6 @@ export default function FittingPage() {
 
   function handleTagTouchStart(itemId: string, e: React.TouchEvent<HTMLButtonElement>) {
     setDraggingTagId(itemId);
-    e.preventDefault();
   }
 
   function handleTagListTouchMove(e: React.TouchEvent<HTMLElement>) {
@@ -997,7 +996,7 @@ export default function FittingPage() {
               onTouchMove={handleTagListTouchMove}
               onTouchEnd={handleTagTouchEnd}
               onTouchCancel={handleTagTouchEnd}
-              style={{ touchAction: "none" }}
+              style={{ touchAction: draggingTagId ? "none" : "pan-y" }}
             >
               <p className="mb-2 shrink-0 pl-0.5 text-left text-sm font-semibold leading-none text-[var(--foreground)]">
                 已选
@@ -1029,8 +1028,8 @@ export default function FittingPage() {
               <div className="mt-2 flex items-center gap-2 pl-0.5">
                 <button
                   type="button"
-                  onClick={() => moveActiveTagBy(-1)}
-                  disabled={activeTagIndex <= 0}
+                  onClick={() => moveActiveTagBy(1)}
+                  disabled={activeTagIndex < 0 || activeTagIndex >= selectedOutfitTags.length - 1}
                   className="inline-flex h-7 w-7 items-center justify-center rounded bg-white text-sm text-[var(--foreground)] disabled:opacity-30"
                   aria-label="上移当前衣物"
                   title="上移"
@@ -1039,8 +1038,8 @@ export default function FittingPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => moveActiveTagBy(1)}
-                  disabled={activeTagIndex < 0 || activeTagIndex >= selectedOutfitTags.length - 1}
+                  onClick={() => moveActiveTagBy(-1)}
+                  disabled={activeTagIndex <= 0}
                   className="inline-flex h-7 w-7 items-center justify-center rounded bg-white text-sm text-[var(--foreground)] disabled:opacity-30"
                   aria-label="下移当前衣物"
                   title="下移"
